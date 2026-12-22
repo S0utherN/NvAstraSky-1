@@ -1,0 +1,948 @@
+Step 7 astronomical scene data (local reviewed numerical derivatives)
+
+NGC 7009: Walsh, Monreal-Ibero, Barlow, Ueta, Wesson, Zijlstra, Kimeswenger,
+Leal-Ferreira and Otsuka (2018), A&A 620 A169; CDS J/A+A/620/A169.
+https://cdsarc.cds.unistra.fr/ftp/J/A+A/620/A169/
+H-beta and [OIII]4959 are independent source maps. H-alpha and [OIII]5007
+in this simulator are explicitly assumed line-ratio derivatives.
+
+H-alpha all-sky template: D. Finkbeiner (2003), version 1.1, using WHAM,
+VTSS and SHASSA; distributed by NASA LAMBDA.
+https://lambda.gsfc.nasa.gov/product/foreground/fg_halpha_info.html
+Nominal 6 arcmin resolution is retained as source metadata. OIII is absent.
+
+Original FITS and papers are not distributed. Public accessibility does not
+establish a reviewed redistribution licence for every contributing data set.
+These derivatives remain local pending any separately authorized publication.
+
+Step 5 statistical algorithms and official test vectors
+
+NumPy 2.3.3 distributions.c: Poisson PTRS and Gamma rejection algorithm references.
+https://github.com/numpy/numpy/blob/v2.3.3/numpy/random/src/distributions/distributions.c
+
+Copyright (c) 2005-2025, NumPy Developers.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+    * Redistributions of source code must retain the above copyright
+       notice, this list of conditions and the following disclaimer.
+
+    * Redistributions in binary form must reproduce the above
+       copyright notice, this list of conditions and the following
+       disclaimer in the documentation and/or other materials provided
+       with the distribution.
+
+    * Neither the name of the NumPy Developers nor the names of any
+       contributors may be used to endorse or promote products derived
+       from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+Random123: Philox4x32-10 and known-answer vectors.
+https://github.com/DEShawResearch/random123
+
+/** @page LICENSE
+Copyright 2010-2012, D. E. Shaw Research.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+* Redistributions of source code must retain the above copyright
+  notice, this list of conditions, and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright
+  notice, this list of conditions, and the following disclaimer in the
+  documentation and/or other materials provided with the distribution.
+
+* Neither the name of D. E. Shaw Research nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/
+
+Circular field morphology references (0.2.0, local evaluation)
+------------------------------------------------------------
+DSS2 red photographic survey cutouts served through CDS hips2fits, using
+CDS/P/DSS2/red. This research made use of the hips2fits service, developed
+at CDS, Strasbourg, France. DSS material originates from the Digitized Sky
+Survey / STScI and the contributing photographic surveys. Source overview:
+https://irsa.ipac.caltech.edu/data/hips/CDS/DSS2/red/
+https://alasky.cds.unistra.fr/hips-image-services/hips2fits
+Cutouts are used for explicitly assumed morphology; not measured emission
+line maps or calibrated radiance. The raw FITS are not redistributed.
+
+Hipparcos and Tycho Catalogues, ESA 1997, ESA SP-1200; CDS catalogue I/239.
+https://cdsarc.cds.unistra.fr/ftp/I/239/ReadMe
+HIP identifiers, ICRS positions at epoch J1991.25 and V magnitude rankings
+are used in lightweight derived scene lists. Stellar spectral shape and
+flux zero point are this project's assumptions, not ESA measurements.
+
+The new wide fields reuse Finkbeiner (2003) Halpha v1.1 data distributed by
+NASA LAMBDA, incorporating WHAM/VTSS/SHASSA; earlier acknowledgements apply.
+Original masked datasets remain separately available in the simulator.
+Sources are credited; full public redistribution permission review is
+incomplete. This local delivery does not constitute a public publication.
+
+--- Eyepiece app (atlas v2, 2026-09-27) ---
+
+Northern Sky Narrowband Survey (NSNS) DR0.2 by Stefan Ziegenbalg:
+Halpha, [O III] 500.7 nm and [S II] 671.7/673.0 nm maps in Rayleighs.
+http://www.simg.de/nebulae3/dr0_2 ; doi:10.3847/2515-5172/adfec7
+Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0.
+Cutouts obtained through the CDS hips2fits service. Derived maps are
+resampled, rescaled to W m^-2 sr^-1, clipped at zero and asinh-encoded;
+any redistribution of these derivatives must keep this attribution and
+the same licence, non-commercially.
+
+Gaia Data Release 3 (Gaia Collaboration, 2023, A&A 674, A1), CDS catalogue
+I/355, queried through VizieR TAP: positions, G and BP-RP. Johnson V and
+B-V are derived with the Gaia DR3 documentation Table 5.9 relations.
+Hipparcos (ESA 1997, CDS I/239) supplies stars brighter than V = 7.
+
+Orion nebula line ratios: Esteban C., Peimbert M., Garcia-Rojas J., Ruiz
+M. T., Peimbert A., Rodriguez M., 2004, MNRAS 355, 229 (Table 2, observed
+fluxes). Numbers are cited; no text or figure of the paper is included.
+Colour temperatures: Ballesteros F. J., 2012, EPL 97, 34008.
+
+--- Eyepiece app 0.4.0 (tube, objective, atmosphere; 2026-09-27) ---
+
+ESO SkyCalc Sky Model Calculator (Noll et al. 2012, A&A 543, A92; Jones
+et al. 2013, A&A 560, A91): the airglow components flux_ael + flux_arc
+of the same Paranal requests already used for the natural sky were
+re-downloaded and split out as a float32 derivative (airglow slider).
+The target transmission uses the ESO transmission rows of that model.
+
+EBI versus temperature: Li Xiaofeng et al. (李晓峰 等), 超二代与三代像增强器
+性能比较, Infrared Technology (红外技术) 2022, 44(8), Fig. 8 (GaAs and
+Na2KSb(Cs) curves), digitized from a user-supplied screenshot. Numbers
+only; no figure or text of the paper is included.
+
+Domestic Gen III preset: the "Modeled Gen III thin-film" responsivity
+curve from a user-supplied figure, digitized; a user model, not a
+measured datasheet.
+
+Gaussian approximation of the Airy core (sigma = 0.42 lambda N): Zhang B.,
+Zerubia J., Olivo-Marin J.-C., 2007, Applied Optics 46, 1819.
+
+--- Eyepiece app 0.4.1 (tube mechanisms from published measurements) ---
+
+Only numbers and relations are cited from these papers (user-supplied
+copies); no text, table or figure of any paper is included.
+  胡中 等, Infrared Technology (红外技术) 2026, 48(5): ion-barrier film
+    transmittance versus cathode voltage.
+  李晓峰 等, Infrared Technology 2022, 44(8): filmed/thin-filmed tubes,
+    SNR versus cathode voltage, EBI versus temperature.
+  曾进能 等, Infrared Technology 2025, 47(6): SNR versus luminance gain.
+  曾进能 等, MCP输入增强膜对像增强器主要性能的影响研究, Infrared
+    Technology 2020, 42(8): 735-741 (detection efficiency, MgO film).
+  杨武丽 等, Journal of Applied Optics (应用光学) 2022, 43(6): phosphor
+    luminous efficiencies.
+  李亚情 等, Infrared Technology 2022, 44(8): temperature drift of
+    cathode sensitivity and screen efficiency.
+  李晓峰 等, 影响超二代像增强器最高增益的因数分析, Acta Photonica Sinica
+    (光子学报) 2022, 51(3): 0304001 (sample SNR/sensitivity/EBI; dark
+    scintillations; optical feedback).
+  李晓峰 等, 超二代像增强器分辨力随输入照度变化研究, Infrared Technology
+    2022, 44(4): 377-382 (EBI/SNR samples; cathode gap 0.15 mm).
+  王子薇 等, 微光像增强器低照度分辨力分析, Optoelectronic Technology
+    (光电子技术) 2024, 44(4): 350-354 (Gen 2+/Gen III samples).
+  李晓峰 等, 超二代像增强器多碱阴极电子逸出机理研究, Infrared Technology
+    2012, 34(12): 729-733 (915 nm absorption limit).
+  李晓峰 等, 高性能超二代像增强器及发展, Infrared Technology 2021, 43(9):
+    811-816; 潘京生, 像增强器的迭代性能及其评价标准, Infrared Technology
+    2020, 42(6): 509-518 (typical EBI and noise-factor values).
+--- Eyepiece app 0.5.0 (new targets, 135-2000 mm, 80 deg southern scenes) ---
+
+Cutouts obtained through the CDS hips2fits service (Boch & Fernique;
+HiPS by CDS / survey teams); only processed derivatives are included:
+  SHASSA, Southern H-Alpha Sky Survey Atlas: Gaustad J. E., McCullough
+    P. R., Rosing W., Van Buren D., 2001, PASP 113, 1326; courtesy of
+    Swarthmore College; HiPS ov-gso/P/SHASSA and ov-gso/P/SHASSA/CONT
+    (D. Paradis, IRAP/CADE). Hα in deci-Rayleigh and the continuum image.
+  The Digitized Sky Survey II (red and blue plates of the UK Schmidt
+    SERC-ER / SERC-J surveys) was produced at the Space Telescope
+    Science Institute under U.S. Government grant NAG W-2166; the plates
+    are copyright the Anglo-Australian Observatory / Royal Observatory
+    Edinburgh (UK Schmidt Telescope). Used for the Helix detail level.
+  VPHAS+ DR4 (Drew J. E. et al. 2014, MNRAS 440, 2036): based on data
+    obtained from the ESO Science Archive Facility (ESO programme
+    177.D-3023), CC BY 4.0; Hα and r for the Carina detail levels.
+  NSNS DR0.2 as above for Rosette and the 8 deg bases.
+Gaia DR3 (Gaia Collaboration 2023, A&A 674, A1; ESA/Gaia/DPAC) and
+Hipparcos (ESA 1997) via VizieR (CDS), as above.
+Helix integrated line fluxes used for the estimated [O III] scale:
+Sánchez S. F. et al. 2026, SDSS-V LVM Helix Nebula data (arXiv:2602.10072),
+and O'Dell (1998) as cited there. Numbers only.
+
+Visual acuity versus luminance: Shlaer S., 1937, J. Gen. Physiol. 21, 165;
+Hecht S., 1947 (as tabulated in vision handbooks). Tilt and scintillation:
+Fried D. L., 1965, JOSA 55, 1427; Young A. T., 1967, AJ 72, 747.
+
+--- Eyepiece app 0.5.2 (M31) ---
+
+  NSNS DR0.2 as above (Hα, [O III], [S II] and the star-subtracted visual
+    continuum, HiPS simg.de/P/NSNS/DR0_2/vc), CC-BY-NC-SA 4.0, via CDS
+    hips2fits; processed derivatives only.
+  Integrated magnitudes and colour of M31 and M32: Third Reference
+    Catalogue of Bright Galaxies (RC3; de Vaucouleurs G. et al. 1991).
+    Numbers only. M32's shape in the image is a model (assumed).
+
+--- Eyepiece app 0.5.3 (M8, M16) ---
+
+  M8: SHASSA Hα (as above) for the 8 deg base; VPHAS+ DR4 Hα and r
+    (Drew et al. 2014; ESO programme 177.D-3023; CC BY 4.0) for the
+    3.7 deg and 1 deg levels.
+  M16: NSNS DR0.2 (CC-BY-NC-SA 4.0) for the base and 3.7 deg level;
+    VPHAS+ DR4 Hα and r (CC BY 4.0) for the 1 deg core level.
+  Stars: Gaia DR3 and Hipparcos via VizieR, as above.
+  All via CDS hips2fits / VizieR TAP; processed derivatives only.
+
+--- Eyepiece app 2026-09-30 cathode estimates and boundary samples (D53) ---
+User-supplied domestic Gen III editor screenshot, L3 Gen III acceptance-sheet
+numbers and PT7864W sheet numbers. A duplicate 800 nm label on the PT7864W
+sheet was corrected by the user to 850 nm. Two additional user test sheets
+supply numerical control-boundary fixtures only. No original images, headers,
+identity or serial fields are shipped. Source SHA256 values are recorded.
+The reconstructed full spectra are engineering estimates, not new measured
+spectra. The original R13/R16 reference-shape notices above still apply to
+the corresponding fitted spectra; redistribution rights of the user
+materials have not been independently established.
+
+--- Eyepiece app D54: qualitative noise appearance and eye contrast ---
+Thomas P. J., Allison R. S., Jennings S., Yip K., Savchenko E., Tsang I.,
+Macuda T., Hornsey R. (2004), Validation of synthetic imagery for night
+vision devices, Proc. SPIE 5442, DOI 10.1117/12.542618.
+https://percept.eecs.yorku.ca/papers/Thomas%20validation%202004.pdf
+Pattanaik S. N., Ferwerda J. A., Fairchild M. D., Greenberg D. P. (1998),
+A Multiscale Model of Adaptation and Spatial Vision.
+https://jamesferwerda.com/wp-content/uploads/2015/06/j06_pattanaik98_sig.pdf
+Scotopic spatiotemporal sensitivity differences between young and old adults
+(2010): https://pmc.ncbi.nlm.nih.gov/articles/PMC2917330/
+These works were read for model direction and limitations. No paper images,
+complete text, code or digitized device/human curves are shipped. The app's
+threshold coefficients and noise appearance implementation are original
+engineering choices, not a reproduction of the full published models.
+User-supplied local videos provide qualitative references and numerical
+encoded-video summaries only. Original videos and extracted frames are not
+distributed; source redistribution rights were not independently verified.
+
+--- Eyepiece app 0.7.0 / D55 ---
+NSNS DR0.2 processed H-alpha/[O III]/[S II] cutouts: Ziegenbalg,
+Northern Sky Narrowband Survey, DOI 10.3847/2515-5172/adfec7.
+https://www.simg.de/nebulae3/dr0_2/ ; CC BY-NC-SA 4.0.
+SHASSA H-alpha and continuum, Gaustad et al. 2001, courtesy of
+Swarthmore College / CDS HiPS as previously acknowledged. New cutouts,
+processed derivatives only; source notice retained, no commercial-rights claim.
+Finkbeiner (2003) large-scale H-alpha data as previously acknowledged.
+Reynolds (1985), ApJ 298 L27; Sahu & Sahu (1993), A&A 280 231:
+line-ratio context only; southern OIII maps remain assumed scenarios.
+Sanchez S. F. et al. (2026), SDSS-V LVM Helix Nebula public data,
+arXiv:2602.10072. DR19 second-order sky-corrected fiber line table:
+https://ifs.astroscu.unam.mx/LVM_DR19_Helix/Helix_DR19_cor.fits.gz
+Only derived surface-brightness maps are distributed; no original paper text.
+User-provided single-exposure Helix H-alpha FITS: morphology and approximate
+LVM-tied scale. Original FITS, private location and original header are omitted.
+Jones et al. (2013), A&A 560 A91, DOI10.1051/0004-6361/201322433;
+ESO SkyCalc CLI: existing LUT reused for a representative average moonlight.
+Adaptive grain/scintillation appearance coefficients are project assumptions,
+not manufacturer measurements or a reproduction of a published full model.
+
+--- Eyepiece app 0.8.0 / D56 ---
+US6150650A (Bowen et al., ITT/K&M, 2000), Variable gain image intensifier:
+https://patents.google.com/patent/US6150650A/en
+ABC mechanism reference only; no circuit, text, figures or calibrated tube curve copied.
+Pattanaik et al., SIGGRAPH 1998, as previously acknowledged, and
+Kilpelainen et al., PLOS ONE 2011, doi:10.1371/journal.pone.0017200:
+https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0017200
+Qualitative luminance/contrast adaptation context only. Dynamic centre metering,
+EV/gamma mapping and smoothing coefficients are project engineering assumptions;
+no paper figures/data reproduced or complete published model claimed.
+
+2026-10-01 D57: Hamamatsu II_TII0007E glossary and Photonis/Exosens XR5 specifications were read online to verify EBI definition and units; no figures or data tables redistributed.
+https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/etd/II_TII0007E.pdf
+https://cdn.photonis.com/system/files/2026-06/Exosens%20NV_Leaflet%20XR5_VD.pdf
+Restrained EV/gamma coefficients are project-authored engineering assumptions prompted by user feedback. Manufacturer specifications do not calibrate these coefficients. The optional dual-filter sky multiplier is derived from a user-perceived covered/open-sky comparison and this project's model, not a measured spectrum or manufacturer tube constant; original spectral assets remain unchanged.
+
+--- Eyepiece app 0.8.2 / D58 ---
+Existing Li Xiaofeng et al. (2022), Infrared Technology 44(8), Figure 8,
+digitized EBI-temperature curves are reused with their original notices.
+The default +20 C scene offset is a user-requested, project-authored
+engineering correction, not a measured internal temperature rise or a
+manufacturer calibration. No new source curves, figures or documents were
+downloaded or redistributed. Historical dual-sky reference behavior is
+retained for old links; its interactive calibration controls are replaced.
+
+--- Eyepiece app 0.9.2 / D61 ---
+Sanchez et al. 2026, SDSS-V Local Volume Mapper (LVM): Helix Nebula
+public data, Data Analysis Pipeline data products, arXiv:2602.10072:
+https://arxiv.org/html/2602.10072v1
+https://ifs.astroscu.unam.mx/LVM_DR19_Helix/Helix_DR19_cor.fits.gz
+Reuses the corrected DR19 table already stored locally for D55. Derived
+35.3 arcsec aperture-mean Ha/OIII5007/NII6583 maps and named-column
+integrated fluxes; no new raw download, FITS, paper figure or original
+header redistributed. Prior LVM/SDSS source notices continue to apply.
+NII6548/6583=1/3 and the fallback integrated NII/Ha ratio are explicitly
+identified approximations; they are not independent spatial measurements.
+Gaustad et al. 2001, SHASSA, arXiv:astro-ph/0108518:
+https://arxiv.org/abs/astro-ph/0108518
+Filter transmissions in sections 2.2 and 4 inform the deblending of the
+already stored Helix Ha-equivalent fallback; source data notices unchanged.
+Existing NSNS/DSS2/SHASSA/VPHAS+/Gaia derivatives are reused unchanged
+except removal of zero-coded absent SII planes in two detail layers.
+User-provided Helix frame and private site/header metadata are not
+redistributed; its unvalidated radiometric fine layer is only retained
+in the frozen atlas4 for historical links, excluded from the new default.
+
+--- Licence review 2026-10-02 (supersedes earlier wording above; see docs/DATA_LICENSES.md) ---
+Gaia DR3: data distributed under CC BY-NC 3.0 IGO; credit ESA/Gaia/DPAC.
+  Commercial use is governed by the ESA space science archive terms
+  (https://www.cosmos.esa.int/web/gaia-users/license).
+SHASSA: images copyright Las Cumbres Observatory, Inc.; scientific and
+  educational use free with acknowledgement; commercial use requires
+  express permission. Required acknowledgement: "the Southern H-Alpha Sky
+  Survey Atlas (SHASSA), which is supported by the National Science
+  Foundation"; Gaustad J. E., McCullough P. R., Rosing W., Van Buren D.,
+  2001, PASP 113, 1326 (https://amundsen.swarthmore.edu/ack.html).
+DSS2: copyrighted material; research, teaching and other non-profit use
+  free with acknowledgement; commercial use prohibited without permission
+  (https://gsss.stsci.edu/Acknowledgements/DSSCopyrights.htm).
+SDSS (SDSS-V LVM): public data release; use for a commercial publication
+  or other commercial purpose requires explicit approval by the
+  Astrophysical Research Consortium (https://sdss.org/collaboration/image-use-policy/).
+CIE tables: the CIE open-access dataset page states no licence; to be
+  confirmed before any commercial use.
+This site is free and non-commercial; all of the above are used on that basis.
+
+--- D67 halo research and project-authored implementation, 2026-10-04 ---
+Li Xiaofeng et al., Performance Comparison Between Super Second Generation
+and Third Generation Image Intensifiers, Infrared Technology 44(8), 764-777 (2022).
+  https://hwjs.nvir.cn/cn/article/Y2022/I8/764
+Guo Bingtao et al., Modeling and simulation of halo effect of night vision system,
+High Power Laser and Particle Beams 28, 119001 (2016), doi:10.11884/HPLPB201628.160081.
+  https://www.hplpb.com.cn/en/article/doi/10.11884/HPLPB201628.160081
+Zacher et al., Effects of image intensifier halo on perceived layout,
+Proc. SPIE 6557, 65570U (2007), doi:10.1117/12.719892.
+  https://www.eecs.yorku.ca/~rallison/papers/Effects%20of%20image%20intensifier%20halo%20on%20perceived%20layout.pdf
+These papers motivate physical mechanisms and qualitative profiles only.
+No figures, digitized profiles, source code or paper PDFs are distributed.
+Halo coefficients, normalized two-disc kernels, MTF derivation, resampling
+compensation, GPU packed taps and ROI compound-noise adjoints are project-authored
+engineering models; numerical verification is not experimental calibration.
+The added J2 evaluation uses a project-authored implementation of the standard
+Bessel power series and large-argument expansion (NIST DLMF 10.2.2, 10.17.3):
+  https://dlmf.nist.gov/10.2#E2 ; https://dlmf.nist.gov/10.17#E3
+The existing J1 approximation and its earlier attribution remain unchanged.
+
+
+Interface fonts (0.9.18; self-hosted, Latin and glyph subsets; files in src/app/fonts/, built by scripts/make-fonts.mjs)
+
+IBM Plex Sans and IBM Plex Mono (Latin subsets as distributed by Fontsource).
+Copyright 2019 IBM Corp. All rights reserved. https://github.com/IBM/plex
+
+IIT Engrave: a Modified Version (glyph subset, renamed) of Smiley Sans v2.0.1, https://github.com/atelier-anchor/smiley-sans
+Copyright (c) 2022--2024, atelierAnchor <https://atelier-anchor.com>, with Reserved Font Name <Smiley> and <得意黑>.
+
+These Font Softwares are licensed under the SIL Open Font License, Version 1.1:
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+QR code in the saved picture (0.9.21; npm qrcode-generator 1.5.2, bundled in the snapshot chunk)
+------------------------------------------------------------
+QR Code Generator for JavaScript. Copyright (c) 2009 Kazuhiko Arase.
+URL: http://www.d-project.com/ . Licensed under the MIT license:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The word "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
+The unit tests decode the code with jsQR 1.4.0 (Apache-2.0, development only, not shipped).
+
+D73: Andrew Crumey (2014), Human Contrast Threshold and Astronomical Visibility, MNRAS 442, 2600; https://arxiv.org/html/1405.4209. Point-source threshold equations and Blackwell spectral reference; project implementation and display coefficients independently authored, no source figures/data copied. Midori Tanaka et al. (2017), DOI10.2352/J.ImagingSci.Technol.2017.61.6.060401, star-size perception research cited as design context only.
+
+D74: CIE 191:2010, Recommended System for Mesopic Photometry Based on Visual Performance (Commission Internationale de l'Eclairage); only the published adaptation-coefficient formula m = 0.7670 + 0.3334 log10(L_mes) is used for the rod/cone weight, implemented independently (bisection). No CIE tables, figures or text copied. Tone curve, star brightness steps and colour coefficients are project display design.
+
+
+Cygnus regional framing presets (0.9.42, 2026-10-07)
+North America / Pelican, Crescent and Veil reuse the existing Cygnus NSNS,
+Finkbeiner-corrected maps and Gaia/Hipparcos catalogue. Existing source
+attributions and restrictions continue to apply; no new survey files are included.
+This work has made use of the SIMBAD database, operated at CDS, Strasbourg, France,
+for catalogue reference positions. The combined North America / Pelican framing
+centre is a project choice; Crescent is framed on WR 136.
+Source record: docs/TARGET_INGESTION.md (regional presets, D86).
+
+Atlas6 (0.9.43, 2026-10-07)
+NSNS DR0.2 by Stefan Ziegenbalg supplies linear H-alpha/[O III]/[S II]
+FITS for North America/Pelican, Crescent, Veil, Heart/Soul and the Double
+Cluster field background. Derived maps: CC BY-NC-SA 4.0.
+https://www.simg.de/nebulae3/dr0_2/ ; https://www.simg.de/licensing.html
+This research made use of hips2fits, a service provided by CDS.
+https://alasky.cds.unistra.fr/hips-image-services/hips2fits
+New Heart/Soul and Double Cluster point catalogues use ESA/Gaia/DPAC
+Gaia DR3 (CC BY-NC 3.0 IGO) and ESA Hipparcos, via VizieR. Existing Gaia
+and Hipparcos acknowledgements above continue to apply. Catalogue reference
+positions use SIMBAD, operated at CDS, Strasbourg, France.
+Raw-file fingerprints and processing: data/scenes/atlas6-downloads.json;
+docs/reviews/2026-10-07/ATLAS6.md. Original atlas2/4/5 assets are unchanged.
+
+All-sky derivatives, Step 2 (2026-10-09)
+New data/sky/allsky-v1 and data/sky/stars-v1 remain in the development
+repository; original survey FITS/CSV responses are not distributed.
+NSNS DR0.2 H-alpha/[OIII]/[SII]: Stefan Ziegenbalg;
+CC BY-NC-SA 4.0. Visual continuum raw candidate is pinned but deliberately
+not used in the all-sky continuum slot: residual OIII/H-beta would double count.
+https://www.simg.de/nebulae3/dr0_2/
+https://www.simg.de/licensing.html
+WHAM acknowledgement and the Gaia/DPAC, Hipparcos, SHASSA/LCO and
+IRAP/CADE acknowledgements already recorded above continue to apply.
+The new coarse FITS tiles are retrieved directly from the corresponding
+official HiPS services and CDS mirrors. VizieR (CDS, Strasbourg, France)
+provides the Gaia DR3 I/355/gaiadr3 and Hipparcos I/239/hip_main queries.
+Finkbeiner (2003) H-alpha composite: WHAM, VTSS and SHASSA contributions;
+NASA LAMBDA reference and CNRS/Unistra CDS HiPS transformation.
+CDS/P/Finkbeiner properties: hips_license=ODbL-1.0,
+hips_copyright=CNRS/Unistra. This applies to this pinned HiPS database
+version, without removing attribution or restrictions of contributing
+surveys. No new commercial licence is claimed.
+https://alasky.cds.unistra.fr/FinkbeinerHalpha/properties
+https://lambda.gsfc.nasa.gov/product/foreground/fg_halpha_info.html
+Provenance: data/sky/allsky-downloads.json.
+Processing and limitations: scripts/preprocess/sky/README.md;
+docs/reviews/2026-10-09/ALLSKY.md; docs/DATA_LICENSES.md.
+
+Faint star tiers for the 50/85 mm lenses (D109, 2026-10-10)
+data/sky/stars-deep-v1 (Gaia DR3 10.5 <= G < 13) uses ESA/Gaia/DPAC Gaia DR3
+(Gaia Collaboration 2023, A&A 674, A1; CC BY-NC 3.0 IGO, non-commercial),
+queried through CDS VizieR I/355/gaiadr3. Provenance:
+data/sky/stars-deep-downloads.json. data/sky/shassa-streaks.json (D110) is a
+position table derived from SHASSA (Gaustad et al. 2001), under the SHASSA
+acknowledgement above.
+
+Fixed-resolution sky pyramid (2026-10-10)
+data/sky/pyramid-v1 (HEALPix orders 10/11/12) is derived from the same NSNS
+DR0.2 H-alpha/[OIII]/[SII] (Stefan Ziegenbalg, CC BY-NC-SA 4.0), SHASSA H-alpha
+(LCO, IRAP/CADE HiPS) and Finkbeiner (2003) sources, read at their finer
+official HiPS tile orders 2 and 3; no new survey or licence category. The
+acknowledgements above continue to apply; raw FITS are not distributed.
+Provenance: data/sky/pyramid-downloads.json. Processing: scripts/preprocess/
+sky/README.md; DECISIONS.md D106.
+
+
+Sky assistance display data (Step 6, 2026-10-09)
+=============================================
+Constellation lines and GeoJSON conversion: Olaf Frohn / d3-celestial,
+commit 7e720a3de062059d4c5400a379146a601d9010e0. BSD-3-Clause.
+Source declarations: data/constellations.lines.json [3] IAU constellation
+page, some modifications by Olaf Frohn; data/constellations.bounds.json
+[4] VI/49 (Davenhall A. C. & Leggett S. K. 1989).
+https://github.com/ofrohn/d3-celestial
+
+Copyright (c) 2015, Olaf Frohn
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Boundary catalogue VI/49: Davenhall A. C. & Leggett S. K. (1989),
+VizieR Online Data Catalog, 1997yCat.6049....0D, CDS Strasbourg, France.
+This work has made use of the VizieR catalogue access tool, CDS,
+Strasbourg, France (DOI: 10.26093/cds/vizier; Ochsenbein et al. 2000,
+A&AS 143, 23). Retrieved rights_uri states free scientific use with
+proper citation; commercial use depends on original catalogue rights.
+No commercial clearance or BSD licence for the underlying VI/49 is claimed.
+https://cdsarc.cds.unistra.fr/viz-bin/cat/VI/49
+https://cds.unistra.fr/vizier-org/licences_vizier.html
+
+Star names and HIP identities: IAU / Division C Working Group on Star
+Names, IAU Catalog of Star Names, 2022-04-04; Secretary Eric Mamajek.
+IAU materials: Creative Commons Attribution 4.0 International.
+Only names, HIP identities, coordinates, V magnitudes and constellation
+facts are extracted; no images or etymology texts are included.
+https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt
+https://iauarchive.eso.org/copyright/
+Traditional Chinese star names and the 88 Chinese constellation names:
+own small glossary of this project. d3-celestial Stellarium-derived
+translation files are not used.
+Provenance: data/sky/overlays-downloads.json; data/sky/overlays-v1/manifest.json.
+Processing: scripts/sky-overlays-data.mjs; docs/DATA_LICENSES.md.
+
+Sky overlay content (1.1.0, 2026-10-15): 110 Messier objects, OpenNGC, Mattia
+Verga, version 75ca7ff090e1d0081a5b08be70eb3bc45ccd9e06,
+https://github.com/mattiaverga/OpenNGC, CC BY-SA 4.0. The derived records in
+data/sky/overlays-v1/messier.json are distributed under CC BY-SA 4.0. The
+inputs are NGC.csv (refs/external/sky-step7b, not downloaded again) and
+addendum.csv (refs/external/sky-overlays-20261015). The 411 named stars with
+HIP numbers (stars.json) come from the IAU-CSN file above (IAU, CC BY 4.0);
+Chinese common names of Messier objects are a list written by this project.
+The 88 Latin constellation names are the IAU names.
+
+Greek letters of 992 bright stars without an IAU name (bayer-bsc5.json):
+Yale Bright Star Catalogue, 5th revised ed. (preliminary), Hoffleit D. and
+Warren W.H. Jr. (1991), VizieR catalogue V/50, Centre de Donnees astronomiques
+de Strasbourg (CDS); https://vizier.cds.unistra.fr/viz-bin/VizieR-3?-source=V/50;
+VizieR and CDS scientific-use terms apply (https://cds.unistra.fr/vizier-org/licences_vizier.html).
+Only names, positions (J2000), V magnitudes and constellation abbreviations are
+extracted. Input: refs/external/sky-overlays-20261015/bsc5-catalog.gz and bsc5-ReadMe.
+This is a preliminary version of the catalogue; no commercial clearance is claimed.
+
+Sky overlay content (1.3, 2026-10-19), display only:
+- Star designations (data/sky/overlays-v1/star-ids.json): Yale Bright Star
+  Catalogue (VizieR V/50, credited above), cross-matched to HIP numbers through
+  the Hipparcos Catalogue, ESA (1997), The Hipparcos and Tycho Catalogues,
+  ESA SP-1200; VizieR catalogue I/239 (CDS). Star positions of the Chinese star
+  names are Hipparcos positions moved to J2000.0 with Hipparcos proper motions.
+- Chinese asterisms and star names (data/sky/overlays-v1/chinese-sky.json):
+  Stellarium sky culture "chinese", stellarium-skycultures commit
+  014fbb5e59233d133c22f9811af96b67d05a95c9, authors Sun Shuwei et al., after
+  the Yixiang Kaocheng and the Suzhou astronomical chart;
+  https://github.com/Stellarium/stellarium-skycultures ; text and lines
+  CC BY-SA. The derived file is distributed under CC BY-SA.
+- NGC/IC objects (data/sky/overlays-v1/ngc-ic.json): OpenNGC, Mattia Verga,
+  version 75ca7ff090e1d0081a5b08be70eb3bc45ccd9e06, NGC.csv and addendum.csv,
+  https://github.com/mattiaverga/OpenNGC, CC BY-SA 4.0. The derived records are
+  distributed under CC BY-SA 4.0. Chinese common names are a list written by
+  this project.
+- Sharpless H II regions (data/sky/overlays-v1/sh2.json): Sharpless S. 1959,
+  ApJS 4, 257; VizieR catalogue VII/20 (CDS), J2000 places computed by VizieR.
+- Barnard dark nebulae (data/sky/overlays-v1/barnard.json): Barnard E.E. 1927,
+  A Photographic Atlas of Selected Regions of the Milky Way; VizieR catalogue
+  VII/220A (CDS; Takahashi J. and Ohishi M. 1999; diameters by B. Gray).
+VizieR and CDS scientific-use terms apply to the VizieR catalogues
+(https://cds.unistra.fr/vizier-org/licences_vizier.html). This work has made
+use of VizieR, CDS, Strasbourg, France, DOI 10.26093/cds/vizier. No commercial
+clearance is claimed. Provenance: data/sky/overlays-downloads.json;
+data/sky/overlays-v1/manifest.json. Processing:
+scripts/preprocess/sky/overlay-names-13.mjs; docs/DATA_LICENSES.md.
+
+Sky atlas display facts (2026-10-09): SIMBAD astronomical database,
+operated at CDS, Strasbourg, France. Angular dimensions/magnitudes retain
+the individual source bibcodes, wavebands and quality in
+data/sky/catalog-v1/simbad.json; missing facts are not invented.
+https://simbad.cds.unistra.fr/
+https://cds.unistra.fr/vizier-org/licences_vizier.html
+Catalogue thumbnails are generated by this simulator from the existing
+credited survey derivatives (not external photographs). Underlying
+NSNS/SHASSA and other survey restrictions continue to apply.
+
+Sky atlas angular-size supplement (2026-10-09):
+OpenNGC, Mattia Verga, version 75ca7ff090e1d0081a5b08be70eb3bc45ccd9e06,
+https://github.com/mattiaverga/OpenNGC, CC BY-SA 4.0.
+OpenNGC-derived records and size adaptations in data/sky/catalog-v1/sizes.json
+(and the corresponding sizes in entries.json) are distributed under CC BY-SA 4.0.
+Sharpless S. 1959, ApJS 4,257, VizieR VII/20; Lynds B.T. 1965, ApJS 12,163,
+VizieR VII/9: separate CDS scientific-use conditions, original references retained.
+This work has made use of VizieR, CDS, Strasbourg, France, DOI 10.26093/cds/vizier;
+Ochsenbein et al. 2000, A&AS 143,23. No general commercial licence is inferred.
+Thumbnails use recommended optics/filter and the simulator's existing settled
+display chain; there is no per-object extra stretch or external photograph.
+
+MDW DR1 H-alpha pilot (California, 2026-10-09):
+https://mdw.astro.columbia.edu/dr1_images.html
+https://doi.org/10.5281/zenodo.17307324
+https://arxiv.org/abs/2510.22900
+Noor Aftab, Xunhe (Andrew) Zhang, Sean Walker, Dennis di Cicco,
+David R. Mittelman, Sanya Gupta, Andrew K. Saydjari, Mary Putman,
+and David Schiminovich (2025), MDW DR1.
+Funding: Michele and David Mittelman Family Foundation.
+Survey founders / data acquisition and reduction: David Mittelman,
+Dennis di Cicco and Sean Walker. Columbia University Astronomy Department
+performed the final data reduction, calibration and distribution.
+The release record specifies CC BY 4.0 and reserves all commercial rights.
+This project uses the pilot non-commercially only; no commercial permission
+is inferred. The underlying NSNS CC BY-NC-SA 4.0 restrictions remain.
+Modifications: SIP-aware radiance resampling, per-field continuum/calibration
+fit and high-frequency graft onto NSNS, bad-area/star masks and feathering,
+asinh coding, and simulator-rendered California catalogue thumbnail.
+Only H-alpha detail is added; OIII/SII, stars and continuum retain original data.
+Fields 1193, 1194, 1286, 1287; original raw FITS not redistributed.
+Pins: data/sky/mdw-downloads.json; derivative: data/scenes/atlas8/.
+Processing and limitations: scripts/preprocess/mdw/README.md.
+
+IPHAS Step 10 offline pilot (IC443, 2026-10-09; not integrated):
+CDS/P/IPHAS/DR2/halpha and /r HiPS properties specify ODbL-1.0,
+CNRS/Unistra, HiPS creator Buga M. (CDS). Properties for /i were
+checked, but no i-band imagery downloaded. Source information from
+https://alasky.cds.unistra.fr/MocServer/query?ID=CDS/P/IPHAS/DR2/halpha&fmt=html&get=record
+is provided under https://opendatacommons.org/licenses/odbl/1-0/.
+Credits: IPHAS team and Isaac Newton Telescope / Isaac Newton Group;
+IAC / Observatorio del Roque de los Muchachos, La Palma; Cambridge
+Astronomical Survey Unit / Institute of Astronomy; Centre for
+Astrophysics Research, University of Hertfordshire; STFC ST/J001333/1.
+Barentsen et al. (2014), MNRAS 444,3230; Drew et al. (2005);
+Gonzalez-Solares et al. (2008). HiPS2FITS is a CDS service.
+SVO Filter Profile Service / Carlos Rodrigo, MCIN/AEI/10.13039/501100011033,
+PID2023-146210NB-I00; Rodrigo et al. 2024 A&A 689,A93;
+Rodrigo, Solano, Bayo 2012; Rodrigo, Solano 2020. ING filter curves
+INT/IPHAS.Ha and INT/WFC.Gunn_r: local calculations only, no raw
+curve database redistribution or new general licence inferred.
+NSNS DR0.2 / Stefan Ziegenbalg and MDW DR1 credits/restrictions above
+remain applicable to report figures. ODbL database permission does not
+replace individual image rights; no public derivative database or
+new application dataset is conveyed here. Full processing algorithms,
+source links, diagnostic-image notices and failed science gates:
+scripts/preprocess/iphas/README.md and docs/reviews/2026-10-09/SKY_STEP10.md.
+
+Globular clusters, atlas9 (D119, 2026-10-12)
+--------------------------------------------
+Eight globular clusters (Omega Centauri / NGC 5139, 47 Tucanae / NGC 104, M22, M13, M4, M5,
+NGC 6752, NGC 6397). Stars: ESA/Gaia/DPAC Gaia DR3 (Gaia Collaboration 2023, A&A 674, A1;
+CC BY-NC 3.0 IGO, non-commercial) and ESA Hipparcos (ESA 1997), queried through the CDS
+VizieR TAP service (I/355/gaiadr3, I/239/hip_main). This research has made use of the VizieR
+catalogue access tool, CDS, Strasbourg, France.
+Model of the unresolved cluster light: parameters from the catalogue of Milky Way globular
+clusters, Harris, W. E. 1996, AJ 112, 1487 (2010 edition), https://physwww.mcmaster.ca/~harris/mwgc.dat.
+The compiler supplies the catalogue free of charge; anyone who supplies it in turn must refer to
+the original source and charge no fee. Only the numerical parameters of eight clusters are used
+(position, integrated V and B-V, King concentration and radii) in a King (1962) profile computed
+by this project (data/scenes/atlas9/*.json "profile", labelled as a model). Background maps are
+resampled from data/sky/pyramid-v1, whose NSNS DR0.2, SHASSA and Finkbeiner (2003) credits and
+restrictions above apply unchanged.
+
+Pan-STARRS1 detail and six new fields, atlas11 (D123, 2026-10-12)
+------------------------------------------------------------------
+M33, M51, M81/M82, M101, the Leo Triplet and the Pleiades (M45), and finer detail levels for
+M42 and the Helix Nebula. Fine structure from Pan-STARRS1 DR1 g (Chambers et al. 2016,
+arXiv:1612.05560; Flewelling et al. 2020, ApJS 251, 7), cut out by the CDS hips2fits service from
+the HiPS CDS/P/PanSTARRS/DR1/g (ODbL-1.0, https://opendatacommons.org/licenses/odbl/1-0/; images
+© PS1 Science Consortium). Acknowledgement requested by the PS1 Science Consortium:
+The Pan-STARRS1 Surveys (PS1) and the PS1 public science archive have been made possible through
+contributions by the Institute for Astronomy, the University of Hawaii, the Pan-STARRS Project
+Office, the Max-Planck Society and its participating institutes, the Max Planck Institute for
+Astronomy, Heidelberg and the Max Planck Institute for Extraterrestrial Physics, Garching, The
+Johns Hopkins University, Durham University, the University of Edinburgh, the Queen's University
+Belfast, the Harvard-Smithsonian Center for Astrophysics, the Las Cumbres Observatory Global
+Telescope Network Incorporated, the National Central University of Taiwan, the Space Telescope
+Science Institute, the National Aeronautics and Space Administration under Grant No. NNX08AR22G
+issued through the Planetary Science Division of the NASA Science Mission Directorate, the
+National Science Foundation Grant No. AST-1238877, the University of Maryland, Eotvos Lorand
+University (ELTE), the Los Alamos National Laboratory, and the Gordon and Betty Moore Foundation.
+Only the morphology is used: PS1 g with the catalogue stars removed is injected as a ratio into
+the survey levels that set the brightness (NSNS DR0.2 lines and visual continuum, the D122 Helix
+level), whose credits and restrictions above apply unchanged. Stars: Gaia DR3 from the ESA Gaia
+archive TAP (gaiadr3.gaia_source; CC BY-NC 3.0 IGO, non-commercial) and Hipparcos (I/239/hip_main)
+through the CDS VizieR TAP service. Galaxy centres, sizes, position angles and B, V magnitudes:
+OpenNGC (Mattia Verga, CC BY-SA 4.0), credited above. The derived levels are an adaptation of the
+PS1 database extracts and are shared under ODbL-1.0 together with the NSNS terms; the raw FITS and
+catalogue downloads are not redistributed. Pins: data/scenes/atlas11-downloads.json; derivative:
+data/scenes/atlas11/; processing: scripts/preprocess/prepare_atlas11.mjs and
+docs/reviews/2026-10-12/ATLAS11.md.
+
+Sky atlas card photos (D108, 2026-10-10)
+---------------------------------------
+Forty-six photos from Wikimedia Commons (the eight globular clusters and the six D123 targets added 2026-10-12), registered to the star catalogue, rotated
+north up / east left, cropped and scaled to 360x240 by this project (data/sky/catalog-v1/photos/).
+Crops of CC BY-SA photos are shared under the same licence. Source, author and licence of each:
+47-tuc: Wide-field view of the sky around the globular cluster 47 Tucanae (eso1302c).tiff — ESO/Digitized Sky Survey 2 Acknowledgment: Davide De Martin., CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:Wide-field_view_of_the_sky_around_the_globular_cluster_47_Tucanae_(eso1302c).tiff
+auriga: IC 410 - IC 417 - NGC 1912 in Auriga.jpg — gjdonatiello, CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en), https://commons.wikimedia.org/wiki/File:IC_410_-_IC_417_-_NGC_1912_in_Auriga.jpg
+barnard: Orion Head to Toe.jpg — Rogelio Bernal Andreo, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:Orion_Head_to_Toe.jpg
+bubble: The Bubble Nebula (NGC 7635) (noao0702a).jpg — T.A. Rector/University of Alaska Anchorage, H. Schweiker/WIYN and NOIRLab/NSF/AURA, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:The_Bubble_Nebula_(NGC_7635)_(noao0702a).jpg
+butterfly: IC1318 - The Butterfly nebula.jpg — Makrem Larnaout, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:IC1318_-_The_Butterfly_nebula.jpg
+california: California nebula from Estonia.jpg — Taavi Niittee/Tõrva Astronoomiaklubi/Tõrva Astronomy Club, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:California_nebula_from_Estonia.jpg
+carina: The Eta Carinae nebula, NGC 3372 (noao-02192).tiff — NOIRLab/NSF/AURA, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:The_Eta_Carinae_nebula,_NGC_3372_(noao-02192).tiff
+cave: Sh2-155 - The Cave Nebula (53269442481).jpg — Carsten Frenzl from Deutschland, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), https://commons.wikimedia.org/wiki/File:Sh2-155_-_The_Cave_Nebula_(53269442481).jpg
+cepheus: Emission nebulae in Cepheus and Cassiopeia.jpg — Tk833, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:Emission_nebulae_in_Cepheus_and_Cassiopeia.jpg
+christmas-tree: NGC 2264 by ESO.jpg — ESO, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:NGC_2264_by_ESO.jpg
+crescent: Crescent nebula.jpg — Taavi Niittee, CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en), https://commons.wikimedia.org/wiki/File:Crescent_nebula.jpg
+cygnus: Cygnus heart - Flickr - MrGuillermo.jpg — Guillermo S., Public domain, https://commons.wikimedia.org/wiki/File:Cygnus_heart_-_Flickr_-_MrGuillermo.jpg
+double-cluster: Kaksikparv logoga.jpg — Taavi Niittee, CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en), https://commons.wikimedia.org/wiki/File:Kaksikparv_logoga.jpg
+elephant-trunk: IC 1396A Elephant Trunk Nebula (noao1507a).jpg — T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:IC_1396A_Elephant_Trunk_Nebula_(noao1507a).jpg
+flaming-star: IC405-19x4min-20210401.jpg — Skatebiker, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:IC405-19x4min-20210401.jpg
+flying-bat: Nebulosa Pipistrello Volante Sh2-129, Nebulosa Calamaro OU4 e Nebulosa Cavalluccio Marino Barnard 150in Ha O3.jpg — Gianni.lacroce, CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en), https://commons.wikimedia.org/wiki/File:Nebulosa_Pipistrello_Volante_Sh2-129,_Nebulosa_Calamaro_OU4_e_Nebulosa_Cavalluccio_Marino_Barnard_150in_Ha_O3.jpg
+gum: Gum Nebula2 1500x.jpg — Roberto Mura, Public domain, https://commons.wikimedia.org/wiki/File:Gum_Nebula2_1500x.jpg
+heart-soul: IC 1805 The Heart Nebula.png — Sjpickard5389, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:IC_1805_The_Heart_Nebula.png
+helix: NGC 7293 (noao-helixblock3).jpg — KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:NGC_7293_(noao-helixblock3).jpg
+horsehead: Horsehead Nebula and Flame Nebula.jpg — Gianni.lacroce, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:Horsehead_Nebula_and_Flame_Nebula.jpg
+jellyfish: IC 443 region (new version) - Flickr - gjdonatiello.jpg — Giuseppe Donatiello from Oria (Brindisi), Italy, CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en), https://commons.wikimedia.org/wiki/File:IC_443_region_(new_version)_-_Flickr_-_gjdonatiello.jpg
+leo-triplet: Lõvi Kolmik.jpg — Taavi Niittee, CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en), https://commons.wikimedia.org/wiki/File:L%C3%B5vi_Kolmik.jpg
+lmc: Deepest, widest view of the Large Magellanic Cloud from SMASH.jpg — CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University) Acknowledgment: Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani &amp; Davide de Martin, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:Deepest,_widest_view_of_the_Large_Magellanic_Cloud_from_SMASH.jpg
+m101: Pinwheel galaxy Tõrva.jpg — Taavi Niittee, CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en), https://commons.wikimedia.org/wiki/File:Pinwheel_galaxy_T%C3%B5rva.jpg
+m13: M13 cluster Tõrva.jpg — Taavi Niittee, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:M13_cluster_T%C3%B5rva.jpg
+m16: Eagle Nebula from ESO.jpg — ESO, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:Eagle_Nebula_from_ESO.jpg
+m22: M22 Combine7 cp Vs (18670836859).jpg — Giuseppe Donatiello, CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en), https://commons.wikimedia.org/wiki/File:M22_Combine7_cp_Vs_(18670836859).jpg
+m27: M27 Dumbbell.png — Juan Lacruz, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:M27_Dumbbell.png
+m31: Andromeda Galaxy 560mm FL.jpg — David (Deddy) Dayag, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_560mm_FL.jpg
+m33: M33 galaxy.jpg — Juan Lacruz, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:M33_galaxy.jpg
+m4: The globular star cluster Messier 4.jpg — ESO. Acknowledgement: ESO Imaging Survey, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0), https://commons.wikimedia.org/wiki/File:The_globular_star_cluster_Messier_4.jpg
+m42: M42 Orion Nebula and Running Man (Dust and Gas).jpg — Dylan O'Donnell, deography.com, CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en), https://commons.wikimedia.org/wiki/File:M42_Orion_Nebula_and_Running_Man_(Dust_and_Gas).jpg
+m45: Pleiades large.jpg — NASA, ESA, AURA/Caltech, Palomar Observatory, Public domain, https://commons.wikimedia.org/wiki/File:Pleiades_large.jpg
+m5: Messier 5.jpg — Starhopper, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:Messier_5.jpg
+m51: Whirlpool galaxy tõrva.jpg — Taavi Niittee, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), https://commons.wikimedia.org/wiki/File:Whirlpool_galaxy_t%C3%B5rva.jpg
+m8: Lagoon Nebula (ESO).jpg — ESO/S. Guisard, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:Lagoon_Nebula_(ESO).jpg
+m81-m82: Galaxies M81 & M82 (noao-m81m82).jpg — T.A. Rector (University of Alaska Anchorage) and NOIRLab/NSF/AURA/, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:Galaxies_M81_%26_M82_(noao-m81m82).jpg
+ngc6397: Euclid’s view of globular cluster NGC 6397 ESA25170813.jpg — ESA/Euclid/Euclid Consortium/NASA image processing by J.-C. Cuillandre (CEA Paris-Saclay) G. Anselmi, CC BY-SA 3.0 igo (https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en), https://commons.wikimedia.org/wiki/File:Euclid%E2%80%99s_view_of_globular_cluster_NGC_6397_ESA25170813.jpg
+ngc6752: Star cluster NGC 6752.jpg — ESO, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:Star_cluster_NGC_6752.jpg
+north-america: NGC 7000- The North America Nebula and the Pelican Nebula (noao-n7000mosblock).tiff — KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:NGC_7000-_The_North_America_Nebula_and_the_Pelican_Nebula_(noao-n7000mosblock).tiff
+omega-cen: NGC 5139- Omega Centauri Widefield (noao-n5139guvenen).jpg — KPNO/NOIRLab/NSF/AURA/Blythe Guvenen, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:NGC_5139-_Omega_Centauri_Widefield_(noao-n5139guvenen).jpg
+pacman: Pacman nebula.jpg — Ram samudrala, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:Pacman_nebula.jpg
+palette: Milky Way from Simeon, Virginia.png — Brandon Ghany / Horizon Productions SFL, CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en), https://commons.wikimedia.org/wiki/File:Milky_Way_from_Simeon,_Virginia.png
+rosette: Rosett2.jpg — Taavi Niittee, CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en), https://commons.wikimedia.org/wiki/File:Rosett2.jpg
+simeis-147: Simeis 147 (28254062070).jpg — Giuseppe Donatiello, CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en), https://commons.wikimedia.org/wiki/File:Simeis_147_(28254062070).jpg
+veil: Veil Nebula.jpg — Adam Block/Steward Observatory/University of Arizona, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:Veil_Nebula.jpg
+
+D126 / atlas12 (2026-10-12) — scientific derivatives in the local prerelease package
+M42 narrowband morphology: Da Rio et al. (2009), ApJS 183, 261; ESO/MPIA 2.2 m WFI, Orion Treasury; MAST/STScI. Public science frames from https://archive.stsci.edu/prepds/orion/ and https://archive.stsci.edu/missions/hlsp/orion/images/wfi/ . Area averaging, star/saturation masks and NSNS low-frequency matching applied. MAST data-use policy: https://archive.stsci.edu/publishing/data-use . Not a pure Halpha spectrophotometric map.
+NGC 6888 narrowband morphology uses IPHAS observations at the Isaac Newton Telescope, operated by the Isaac Newton Group at the Observatorio del Roque de los Muchachos, Instituto de Astrofisica de Canarias, La Palma. Processing: Cambridge Astronomical Survey Unit, Institute of Astronomy, Cambridge. DR2 catalogue: Centre for Astrophysics Research, University of Hertfordshire, STFC ST/J001333/1. References: Barentsen et al. 2014; Drew et al. 2005; Gonzalez-Solares et al. 2008. CDS HiPS: Buga M. (CDS), CNRS/Unistra, ODbL-1.0, https://opendatacommons.org/licenses/odbl/1-0/ . Halpha-band morphology only; r used to locate stars, not continuum photometry. ING archival data access: https://www.ing.iac.es/astronomy/archives.html . Original-frame content-rights / mixed-database redistribution qualification remains in docs/DATA_LICENSES.md; local packaging does not establish public redistribution compatibility.
+All combined NSNS derivatives retain Stefan Ziegenbalg / NSNS DR0.2 attribution, CC BY-NC-SA 4.0 and non-commercial share-alike restrictions. No generated image structure is used. Existing star catalogues, identities and attribution are retained.
+
+D127 / atlas13 (2026-10-12): real survey morphology, not generated imagery.
+M17: NSNS DR0.2, Stefan Ziegenbalg (CC BY-NC-SA 4.0), with ESO VPHAS+ DR4 Ha/r (Drew et al. 2014, CC BY 4.0). Original SHASSA scale and stellar catalogues retained.
+M51, M101 and Leo Triplet: bounded additive PS1 DR1 g detail over linear NSNS brightness. The full Pan-STARRS1 acknowledgement and database/image conditions above apply; NSNS non-commercial share-alike conditions remain.
+Carina core: HST/ACS Carina Treasury HLSP, Nathan Smith and team; NASA/ESA, STScI/MAST; HST proposals 10241 and 10475. https://archive.stsci.edu/prepds/carina/ ; https://archive.stsci.edu/publishing/data-use . The 0.8 arcsec F658N science mosaic is resampled, star/gap masked and tied to VPHAS+/SHASSA. F658N includes [N II] and continuum, not pure Halpha spectroscopy. Only numerical derivatives are packaged, with original survey attribution retained.
+
+D128 / atlas14 and inner-Milky-Way continuum (2026-10-12):
+M81/M82 use the existing NSNS DR0.2 continuum (Stefan Ziegenbalg, CC BY-NC-SA 4.0) with bounded PS1 DR1 g morphology; all PS1 acknowledgements above apply.
+The inner-Milky-Way continuum is derived from 111 original overlapping SHASSA dual-continuum FITS fields, overlap-matched and feathered before background estimation. Images copyright Las Cumbres Observatory, Inc.; scientific/educational use is permitted with acknowledgement, commercial use requires permission. We acknowledge the Southern H-Alpha Sky Survey Atlas (SHASSA), which is supported by the National Science Foundation; Gaustad, J. E., McCullough, P. R., Rosing, W. and Van Buren, D., 2001, PASP 113, 1326. https://amundsen.swarthmore.edu/SHASSA/ack.html
+Original files are local research inputs; only numerical derivatives are packaged. Original stellar catalogues and line data are retained. No generated imagery enters the maps.
+The M81/M82 and Leo Triplet photo-card crops retain the same authors and licences recorded in data/sky/catalog-v1/photos.json.
+
+C2 research reference (D141, 2026-10-14; not distributed): Mellinger optical all-sky mosaic, copyright Axel Mellinger, PASP 121, 1180 (2009), via NASA/GSFC SkyView. Research and personal non-commercial use per the SkyView survey notice; other uses require permission. The retrieved FITS contains byte-scaled green intensity, not the original calibrated dynamic range. No reference pixels or experimental replacement are shipped.
+
+C1 / atlas15 Seagull Nebula (2026-10-14):
+Scientific maps: NSNS DR0.2, Stefan Ziegenbalg, CC BY-NC-SA 4.0, https://www.simg.de/nebulae3/dr0_2/ . Native linear Halpha/OIII/SII and continuum; resampled, negative-noise clipped, compact bright-star continuum residuals locally interpolated. 4500 K continuum colour is assumed. Non-commercial attribution/share-alike retained.
+Gaia DR3: ESA/Gaia/DPAC, CC BY-NC 3.0 IGO, via CDS VizieR I/355/gaiadr3; Hipparcos: ESA, I/239/hip_main. Full acknowledgements above apply.
+SHASSA independent calibration check only: supported by NSF; Gaustad, McCullough, Rosing & Van Buren (2001), PASP 113,1326; images copyright Las Cumbres Observatory, Inc., scientific/educational use with attribution. VPHAS+ DR4 Ha/r (ESO, Drew et al. 2014) candidates were rejected and are not distributed.
+Colour reference card only: The Rosy Glow of a Cosmic Seagull, ESO1913a. Credit ESO/VPHAS+ team/N.J. Wright (Keele University). https://www.eso.org/public/images/eso1913a/ ; CC BY 4.0 per https://www.eso.org/public/outreach/copyright/ . Adapted by catalogue-star registration, rotation to north-up/east-left, resampling and plain margins. No photo pixels enter the physical simulation.
+Angular-size comparison: Sh2-296, Sharpless (1959), VizieR VII/20, 200 arcmin maximum diameter; CDS scientific-use terms and original-author credit retained.
+
+1.3 / D154 all-sky continuum (2026-10-19): data/sky/continuum-gaia-v1 (published as sky/continuum-gaia-v1/o10|o11|o12)
+Source: Gaia DR3 integrated flux maps G, BP and RP (CDS HiPS ivo://CDS/P/DM/flux-G|Bp|Rp/I/355/gaiadr3, built by
+T. Boch (CDS) with Aladin/Hipsgen; hips_copyright CNRS/Universite de Strasbourg; hips_license ODbL-1.0,
+https://opendatacommons.org/licenses/odbl/1-0/). Underlying data: ESA/Gaia/DPAC, Gaia Data Release 3 (Gaia Collaboration
+2023, A&A 674, A1), https://doi.org/10.5270/esa-qa4lep3 . This work has made use of data from the European Space Agency
+(ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium
+(DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has been provided by national
+institutions, in particular the institutions participating in the Gaia Multilateral Agreement. This research has made
+use of the HiPS framework and services of CDS, Strasbourg Astronomical Observatory, France.
+Derived dataset: 550 nm continuum surface brightness (catalogue stars G<10.5/12/13 subtracted, Gaia DR3 photometric zero
+points and G-V relation, one all-sky scale to the previous calibration, D128/D140 SHASSA reconstruction kept within 27
+degrees of the Galactic centre). It is published under ODbL-1.0 as a separate file per sky tile and is only collected
+with (not merged into) the NSNS-derived line bands (CC BY-NC-SA 4.0) at display time; it is not a derivative database
+of NSNS, and the NSNS terms do not apply to it. Raw HiPS FITS tiles stay local (refs/external/sky-gaia-flux-20261019);
+provenance in data/sky/gaia-flux-downloads.json.
+
+1.3.1 unresolved light of large galaxies (2026-10-21): data/sky/galaxies-v1 (published as sky/galaxies-v1)
+Source: the NSNS DR0.2 visual continuum (Stefan Ziegenbalg, https://www.simg.de/nebulae3/dr0_2/ , doi:10.3847/2515-5172/adfec7,
+CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/) of the existing deep-sky atlases of M31, M33,
+M81/M82, M51, M101 and the Leo Triplet (M65, M66, NGC 3628); only NSNS-native continuum planes are used (no Pan-STARRS1
+detail). Galaxy centres, D25 sizes, position angles and V_T: RC3 (de Vaucouleurs et al. 1991) / OpenNGC (Mattia Verga,
+CC BY-SA 4.0), geometry only.
+Derived dataset: the atlas continuum resampled to the free sky's HEALPix orders 10-12, minus the atlas's own background,
+times k = 1 - f (the share Gaia already resolves), cosine-feathered at 1.6-2.3 D25. It is an NSNS derivative published
+under CC BY-NC-SA 4.0 (attribution, non-commercial, share-alike) as a separate file per touched sky tile, and is only
+collected with (added at display time to, not merged into) the ODbL-1.0 Gaia continuum.
+
+1.3.1 M1, the Crab Nebula, atlas16 (2026-10-21): data/scenes/atlas16
+Scientific maps: NSNS DR0.2, Stefan Ziegenbalg, CC BY-NC-SA 4.0, https://www.simg.de/nebulae3/dr0_2/ . Native linear
+Halpha/OIII/SII and visual continuum; resampled, negative-noise clipped, compact bright-star continuum residuals locally
+interpolated. Non-commercial attribution/share-alike retained.
+Continuum fine structure (central 0.3 degree): Pan-STARRS1 DR1 g (Chambers et al. 2016, arXiv:1612.05560; CDS HiPS
+CDS/P/PanSTARRS/DR1/g, ODbL-1.0, images (c) PS1 Science Consortium) used as morphology below 25 arcsec over the NSNS
+brightness, as in atlas11/atlas13. The full Pan-STARRS1 acknowledgement above applies.
+Gaia DR3: ESA/Gaia/DPAC, CC BY-NC 3.0 IGO, via CDS VizieR I/355/gaiadr3; Hipparcos: ESA, I/239/hip_main. Full
+acknowledgements above apply.
+Colour reference card only: A Giant Hubble Mosaic of the Crab Nebula (2005). Credit NASA, ESA, J. Hester and A. Loll
+(Arizona State University). Public domain (https://hubblesite.org/copyright), via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg . Adapted by catalogue-star registration, rotation to
+north-up/east-left and resampling. No photo pixels enter the physical simulation.
+
+1.3.1 atlas17 M104, the Sombrero Galaxy (2026-10-21): data/scenes/atlas17 (published as atlas17/m104*)
+Scientific maps: NSNS DR0.2, Stefan Ziegenbalg, CC BY-NC-SA 4.0, https://www.simg.de/nebulae3/dr0_2/ . Linear
+H-alpha/[O III]/[S II] and visual continuum, resampled; line continuum residuals removed, and the lines inside 2 D25 of
+the galaxy filled from their surroundings (an Sa galaxy without measurable emission). Non-commercial attribution /
+share-alike retained.
+Pan-STARRS1 DR1 g via CDS HiPS (CDS/P/PanSTARRS/DR1/g), ODbL-1.0, images (c) PS1 Science Consortium (Chambers et al.
+2016, arXiv:1612.05560; Flewelling et al. 2020, ApJS 251, 7); acknowledgement as for the atlas11 galaxies. Used for
+bounded continuum morphology and, inside 0.3 D25, for the nucleus the NSNS star subtraction removed (scaled to NSNS).
+Gaia DR3: ESA/Gaia/DPAC, CC BY-NC 3.0 IGO, via the ESA Gaia archive and CDS VizieR I/355/gaiadr3; Hipparcos: ESA,
+I/239/hip_main. Galaxy geometry: OpenNGC (Mattia Verga, CC BY-SA 4.0).
+Colour reference card only: Hubble Heritage opo0328a (2003), NASA/ESA and The Hubble Heritage Team (STScI/AURA), public
+domain (https://hubblesite.org/copyright), via Wikimedia Commons. Adapted by catalogue-star registration, rotation to
+north-up/east-left, resampling and plain margins. No photo pixels enter the physical simulation.
+
+1.4 additions to these notices (2026-11-10; entries that were missing, no data or code changed)
+------------------------------------------------------------------------------------------------
+MUSE Orion Nebula mosaic: Weilbacher P. M. et al. (2015), "A MUSE map of the central Orion Nebula (M 42)",
+A&A 582, A114, DOI 10.1051/0004-6361/201526529. ESO VLT/MUSE observations; emission-line maps from the AIP MUSE
+science data page, https://data.aip.de/projects/musescience.html , DOI 10.17876/data/2023_3 (DATA_SOURCES.md M01/M02).
+Used for the Huygens core level of M42 (data/scenes/atlas2/m42*, reused by the later M42 entries): line maps at
+1.6 arcsec per pixel, scaled to NSNS DR0.2 H-alpha (median NSNS/MUSE ratio, as recorded in the atlas metadata).
+Only these numerical derivatives are packaged; the original FITS files are not distributed. Licence: not verified yet. docs/DATA_LICENSES.md records the source as "ESO data, published via CDS" with
+the licence review pending; no licence terms are asserted here. The combined M42 data keep the NSNS DR0.2
+attribution and CC BY-NC-SA 4.0 conditions stated above.
+
+JavaScript libraries bundled in the app (vendor chunk)
+React 19.3.0 and React DOM 19.3.0, with their dependency scheduler 0.28.0:
+Copyright (c) Meta Platforms, Inc. and affiliates. MIT License.
+Zustand 5.0.15: Copyright (c) 2019 Paul Henschel. MIT License.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+Meteor and aurora model tables (data/transients/)
+
+Numerical values and formulae taken from the published literature listed in
+docs/research/2026-11-meteors.md and docs/research/2026-11-aurora.md (among them
+Borovicka et al. 1999 and 2014; Koschack & Rendtel 1990; Sarma & Jones 1985;
+Jacchia, Verniani & Briggs 1967; Vallance Jones 1974 as reproduced in the AFGL
+Handbook of Geophysics and the Space Environment, 1985; Mangina et al. 2011,
+ApJS 196, 13; Shemansky & Vallance Jones 1968). Atomic line data: NIST Atomic
+Spectra Database (public domain). The aurora's N2 band intensities below 800 nm
+are scaled to the shape of the TREx spectrograph data of Gillies et al. 2019
+(Zenodo 10.5281/zenodo.3552801, CC BY 4.0; Geophys. Res. Lett. 46, 7207,
+doi:10.1029/2019GL083272): four window factors derived from it are included.
+Meteor Na/Mg ratios by speed derived from the meteor table of Vojacek V.,
+Borovicka J., Koten P., Spurny P., Stork R. 2015, A&A 580, A67, retrieved from
+VizieR (CDS, Strasbourg; catalogue J/A+A/580/A67). This research has made use
+of the VizieR catalogue access tool, CDS, Strasbourg, France.
+Persistent-train statistics from Cordonnier L. E. et al. 2024,
+arXiv:2407.18344.
