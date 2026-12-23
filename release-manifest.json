@@ -6,14 +6,14 @@
   "product": {
     "name": "NvAstraSimulator",
     "version": "1.4.2",
-    "preview": 2,
+    "preview": 3,
     "modelVersion": "eyepiece-d183",
     "dataFamily": "atlas17-v1",
     "linkVersion": 16,
-    "displayVersion": "1.4.2-pre.2"
+    "displayVersion": "1.4.2-pre.3"
   },
-  "sourceCommit": "adfc4b3660063a5435e11dff1fa8e1e40825b903",
-  "sourceSnapshot": "f1d03f1647c39c69c711b6490ca34ea26f51ffdba12e65cfd96f381a724dae0f",
+  "sourceCommit": "89e323f568c93f0859f5511a6ac9124eb2e9808b",
+  "sourceSnapshot": "9a16da82fd437be6e41f1fcc53c642b134a546f7ab20e0c3158756ce03cdd899",
   "budgets": {
     "package": 900000000,
     "file": 90000000
@@ -72581,7 +72581,7 @@
     "layout": "github",
     "explicit": true
   },
-  "buildId": "76a4c3aab37c440a1d62310dc5158c9eb1f545a943ceb97d4c6b0d28685e6ed3",
+  "buildId": "a7cff05a226b5e44b16be09b4cc0ebd9cf307387f11e855e1e68935c780a8a56",
   "verification": {
     "schemaVersion": 1,
     "kind": "iit-release-verification",
